@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dhananjay Kumar Sharma — GenAI & Agentic AI Engineer</title>
 <meta name="description" content="Portfolio of Dhananjay Kumar Sharma — GenAI, Agentic AI and Machine Learning engineer building RAG pipelines, evaluation frameworks and data products.">
+<meta name="theme-color" content="#070505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dhananjay Kumar Sharma — GenAI & Agentic AI Engineer">
+<meta property="og:description" content="RAG pipelines, agentic workflows, LLM evaluation and n8n automation — projects with real evaluation behind them.">
+<meta property="og:url" content="https://jaysharma424.github.io/portfolio/">
+<meta property="og:image" content="https://jaysharma424.github.io/portfolio/about.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140f10'/%3E%3Ctext x='16' y='21' font-size='13' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23ff4d5e'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -135,6 +142,13 @@
   .proj-stack{display:flex; gap:7px; flex-wrap:wrap; margin-top:14px;}
   .proj-stack span{font-size:11.5px; color:var(--muted); border:1px solid var(--border-soft); padding:4px 10px; border-radius:5px;}
 
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:20px;}
+  .flow .step{font-family:var(--mono); font-size:11.5px; color:var(--text); background:var(--panel); border:1px solid var(--border); padding:7px 12px; border-radius:7px;}
+  .flow .step.hot{border-color:rgba(255,77,94,0.45); color:var(--red-light);}
+  .flow .arr{color:var(--red); font-family:var(--mono); font-size:12px;}
+  .proj-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .proj-links a{font-family:var(--mono); font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:6px; transition:.15s;}
+  .proj-links a:hover{color:var(--red); border-color:var(--red);}
   .more-builds{margin-top:16px;}
   .mb-title{font-size:12px; color:var(--muted-2); font-family:var(--mono); margin:44px 0 18px; text-transform:uppercase; letter-spacing:.06em;}
   .mb-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;}
@@ -342,7 +356,7 @@
       <li><a href="#dsa">DSA</a></li>
       <li><a href="#playground">Playground</a></li>
       <li><a href="#contact" class="always-show">Contact</a></li>
-      <li class="always-show"><a class="nav-cta" href="Dhananjay_Kumar_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a></li>
+      <li class="always-show"><a class="nav-cta" href="Dhananjay_Sharma_Resume.pdf" target="_blank" rel="noopener">Résumé ↓</a></li>
     </ul>
   </div>
 </nav>
@@ -350,7 +364,7 @@
 <header id="about">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="status-line"><span class="pip"></span>open to genai / ml engineer &amp; data analyst roles · patna, india</div>
+      <div class="status-line"><span class="pip"></span>open to genai / ml engineer, data analyst &amp; business analyst roles · patna, india</div>
       <h1>Building <em>GenAI</em> systems that ship.</h1>
       <p class="desc">I design and deploy production-grade RAG pipelines, agentic workflows and evaluation frameworks — from a legal-document intelligence platform for Tata Group to an LLM-graded job matching engine. Python, LangChain/LangGraph, vector databases, and a habit of measuring everything I ship.</p>
       <div class="hero-cta">
@@ -362,7 +376,7 @@
     <div class="hero-visual">
       <div class="id-panel">
         <div class="id-head">
-          <img src="profile.jpg" alt="Dhananjay Kumar Sharma">
+          <img src="about.jpg" alt="Dhananjay Kumar Sharma">
           <div>
             <div class="tag">Currently building</div>
             <h3>RAG &amp; agentic <span class="sub-em">AI workflows.</span></h3>
@@ -499,6 +513,28 @@
         <div class="proj-metrics"><span>84% F1-score</span><span>3,000+ images</span><span>5 severity classes</span></div>
         <div class="proj-stack"><span>TensorFlow / Keras</span><span>EfficientNetB0</span><span>SVM</span><span>Scikit-learn</span></div>
       </div>
+
+      <div class="proj-row">
+        <div class="proj-num">04</div>
+        <div class="proj-eyebrow">Workflow automation · business analysis</div>
+        <div class="proj-topline">
+          <h4>Transcript → BRD &amp; user stories generator</h4>
+          <a class="proj-arrow" href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener" aria-label="View n8n BRD generator on GitHub">↗</a>
+        </div>
+        <p class="proj-desc">An n8n workflow that turns a raw meeting transcript — pasted text, PDF or audio — into a structured Business Requirements Document and Jira-ready user stories. Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a fixed JSON schema, and a validation step (including supporting-quote checks) runs before anything is created. Each successful run opens a Jira Epic with linked child issues, attaches the BRD as a Markdown file, emails the BA a summary of tickets and flagged risks, and logs the run to a Google Sheet. A separate error-alert workflow reports failures, and a fallback LLM takes over when the primary model is unavailable.</p>
+        <div class="flow" aria-label="Workflow stages">
+          <span class="step">Text / PDF / audio</span><span class="arr">→</span>
+          <span class="step">Validate &amp; merge</span><span class="arr">→</span>
+          <span class="step hot">Gemini extraction</span><span class="arr">→</span>
+          <span class="step">Check output</span><span class="arr">→</span>
+          <span class="step">Build BRD</span><span class="arr">→</span>
+          <span class="step hot">Jira Epic + issues</span><span class="arr">→</span>
+          <span class="step">Sheet log · email</span>
+        </div>
+        <div class="proj-metrics"><span>3 input types</span><span>Primary + fallback LLM</span><span>Every run logged</span></div>
+        <div class="proj-stack"><span>n8n</span><span>Gemini API</span><span>NVIDIA NIM</span><span>Jira</span><span>Google Sheets</span><span>Gmail</span></div>
+        <div class="proj-links"><a href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener">Repo ↗</a></div>
+      </div>
     </div>
 
     <div class="more-builds">
@@ -537,7 +573,7 @@
       </div>
       <div class="skill-row">
         <div class="sk-label">Generative &amp; agentic AI</div>
-        <div class="sk-pills"><span>RAG</span><span>Agentic AI</span><span>Prompt Engineering</span><span>LLM Evaluation</span><span>RAGAS</span><span>LLM-as-a-Judge</span></div>
+        <div class="sk-pills"><span>RAG</span><span>Agentic AI</span><span>Prompt Engineering</span><span>LLM Evaluation</span><span>RAGAS</span><span>LLM-as-a-Judge</span><span>Gemini API</span></div>
       </div>
       <div class="skill-row">
         <div class="sk-label">Vector databases</div>
@@ -556,8 +592,12 @@
         <div class="sk-pills"><span>PostgreSQL</span><span>MySQL</span></div>
       </div>
       <div class="skill-row">
+        <div class="sk-label">Automation &amp; business analysis</div>
+        <div class="sk-pills"><span>n8n</span><span>Jira</span><span>Google Sheets</span><span>BRD writing</span><span>User stories</span><span>Requirements gathering</span></div>
+      </div>
+      <div class="skill-row">
         <div class="sk-label">Tools &amp; deployment</div>
-        <div class="sk-pills"><span>Docker</span><span>n8n</span><span>Git / GitHub</span><span>Streamlit</span></div>
+        <div class="sk-pills"><span>Docker</span><span>Git / GitHub</span><span>Streamlit</span></div>
       </div>
     </div>
   </div>
@@ -650,7 +690,7 @@
 
 <section id="certifications" class="reveal">
   <div class="wrap">
-    <div class="s-eyebrow">06 / Credentials</div>
+    <div class="s-eyebrow">07 / Credentials</div>
     <h2 class="s-title">Formal training, <em>applied often.</em></h2>
     <div class="cert-list">
       <div class="cert-item">
@@ -671,9 +711,9 @@
 
 <section id="contact" class="reveal">
   <div class="wrap">
-    <div class="s-eyebrow">07 / Contact</div>
+    <div class="s-eyebrow">08 / Contact</div>
     <h2 class="s-title" style="max-width:16ch;">Let's make <em>something useful.</em></h2>
-    <p class="s-sub">Open to GenAI / ML engineer and data analyst roles — or just a good conversation about RAG evaluation.</p>
+    <p class="s-sub">Open to GenAI / ML engineer, data analyst and business analyst roles — or just a good conversation about RAG evaluation and workflow automation.</p>
     <div class="contact-grid">
       <div>
         <div class="contact-links">
@@ -684,6 +724,7 @@
           <a href="https://github.com/JaySharma424/Dsa_with_python" target="_blank" rel="noopener"><span>DSA repo</span><span class="k">Dsa_with_python</span></a>
           <a href="https://github.com/JaySharma424/ai-job-board" target="_blank" rel="noopener"><span>Job Dekho repo</span><span class="k">ai-job-board</span></a>
           <a href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener"><span>Tata Group repo</span><span class="k">legal-doc-intelligence</span></a>
+          <a href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener"><span>n8n BRD generator repo</span><span class="k">n8n-brd-generator</span></a>
         </div>
       </div>
       <div class="ai-callout">
@@ -696,7 +737,7 @@
   </div>
 </section>
 
-<footer>Made by Dhananjay Kumar Sharma — © 2026 &nbsp;·&nbsp; <a href="https://jaysharma424.github.io/portfolio/" target="_blank" rel="noopener">previous portfolio ↗</a></footer>
+<footer>Made by Dhananjay Kumar Sharma — © 2026 &nbsp;·&nbsp; <a href="https://github.com/JaySharma424" target="_blank" rel="noopener">GitHub ↗</a></footer>
 
 <div id="ai-widget">
   <div id="ai-panel">
@@ -708,6 +749,7 @@
     <div class="ai-suggest" id="ai-suggest">
       <button type="button" data-q="What's your strongest project?">Strongest project?</button>
       <button type="button" data-q="What's your tech stack?">Tech stack?</button>
+      <button type="button" data-q="Tell me about your n8n project">n8n project?</button>
       <button type="button" data-q="Are you open to work?">Open to work?</button>
       <button type="button" data-q="How do I contact you?">Contact info?</button>
     </div>
@@ -751,11 +793,12 @@ Answer only using the facts below, in 2-4 short sentences, in a warm, direct ton
 
 PROFILE:
 - Dhananjay Kumar Sharma, based in Patna, India. GenAI & Agentic AI aspirant / ML engineer, M.Sc Computer Science (AI & ML) student at AlmaBetter Innovarsity (2026-present). MCA from Patna University (2024-2026, CGPA 8.83). BCA from Aryabhatta Knowledge University, Patna (2021-2024).
-- Contact: dhananjayraj8210@gmail.com, +91-7366825701, linkedin.com/in/dhananjaykrsharma, github.com/JaySharma424. Open to GenAI/ML Engineer and Data Analyst roles.
+- Contact: dhananjayraj8210@gmail.com, +91-7366825701, linkedin.com/in/dhananjaykrsharma, github.com/JaySharma424. Open to GenAI/ML Engineer, Data Analyst and Business Analyst roles.
 - Skills: Python, LangChain, LangGraph, RAG, Agentic AI, Prompt Engineering, LLM Evaluation, RAGAS, LLM-as-a-Judge, Qdrant, FAISS, ChromaDB, Pinecone, Machine Learning, Deep Learning, Transfer Learning, SVM, Computer Vision, NLP, Pandas, NumPy, SQL, Power BI, Tableau, PostgreSQL, MySQL, FastAPI, Docker, n8n, Git/GitHub, Streamlit.
 - Project: Job Dekho (Aug 2026) - AI-powered job board. Repo: github.com/JaySharma424/ai-job-board. Cron-driven async ETL pipeline using Gemini to extract structured data from job postings, 88.6% extraction accuracy over 67 adversarial tests. LLM-as-a-Judge framework (NVIDIA Nemotron/Llama 3.1 70B) scoring 88.6% ETL accuracy and 83.7% resume-to-job matching accuracy. Indexes 5 job sources with deterministic UUID vector upserts. Conversational AI Career Coach with session-scoped API keys.
 - Project: Tata Group - AI Legal Document Intelligence System (Jul-Aug 2026). Repo: github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System. 2-tier full-stack RAG platform (React/TypeScript + FastAPI), LangGraph + LangChain + Qdrant. 10-stage pipeline: upload, OCR, parsing, clause extraction, RAG retrieval, legal reasoning, risk flagging, summarization, human review, audit. PostgreSQL audit logging. RAGAS evaluation (faithfulness, answer relevancy, context precision, context recall), 92%+ response relevancy. Human-in-the-loop governance workflow, 25% less manual validation effort.
 - Project: Diabetic Retinopathy Detection (NIT Patna, Apr-Jun 2026, research internship). EfficientNetB0 + SVM hybrid pipeline, APTOS 2019 dataset (3,000+ images, 5 severity classes), 84% weighted F1-score and 84% accuracy, RBF kernel SVM with stratified cross-validation.
+- Project: Transcript-to-BRD & User Stories Generator (Dec 2026, n8n). Repo: github.com/JaySharma424/n8n-brd-generator. n8n workflow that converts a meeting transcript (pasted text, PDF or audio) into a Business Requirements Document and Jira user stories. Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a JSON schema; output is validated, then a Jira Epic with child issues is created, the BRD is attached as Markdown, the BA is emailed a summary, and each run is logged to Google Sheets. Separate error-alert workflow and a fallback LLM (NVIDIA NIM).
 - Other builds (github.com/JaySharma424): Netflix content clustering (NLP, K-Means/DBSCAN/GMM on 7,700+ titles), Mobile app authenticity prediction (Random Forest), Airbnb hotel booking EDA (Tableau), Global Superstore sales analysis (50,000+ records).
 - Certifications: Fellowship in Data Science and Agentic AI - IIT Patna (Jul 2026); Applied Professional Certification in Data Science - AlmaBetter (May 2026); Applied Professional Certification in Data Analytics & Business Intelligence - AlmaBetter (May 2026).
 - Also maintains a Python DSA practice repo covering 10 topics (arrays, sorting, two pointers, sliding window, recursion/backtracking, linked list, stack/queue, hashing, binary search, trees & graphs): github.com/JaySharma424/Dsa_with_python`;
@@ -763,12 +806,13 @@ PROFILE:
 const FAQ = [
   {k:['strongest project','best project','favorite project','flagship'], a:"The Tata Group AI Legal Document Intelligence System is the deepest build — a full 10-stage RAG platform with LangGraph, Qdrant and a RAGAS evaluation harness hitting 92%+ response relevancy, plus a human-in-the-loop review workflow that cut manual effort by 25%. Repo: github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System"},
   {k:['tech stack','technologies','stack','tools','languages'], a:"Core stack is Python with LangChain and LangGraph for the AI layer, Qdrant/FAISS/ChromaDB/Pinecone for retrieval, FastAPI for services, and PostgreSQL/MySQL for storage — plus Docker and n8n for deployment and automation."},
-  {k:['open to work','hire','available','job','opportunit'], a:"Yes — Dhananjay is open to GenAI / ML Engineer and Data Analyst roles. The fastest way to reach him is dhananjayraj8210@gmail.com or LinkedIn."},
+  {k:['open to work','hire','available','job','opportunit'], a:"Yes — Dhananjay is open to GenAI / ML Engineer, Data Analyst and Business Analyst roles. The fastest way to reach him is dhananjayraj8210@gmail.com or LinkedIn."},
   {k:['contact','email','phone','reach','linkedin'], a:"Email: dhananjayraj8210@gmail.com · Phone: +91-7366825701 · LinkedIn: linkedin.com/in/dhananjaykrsharma · GitHub: github.com/JaySharma424."},
-  {k:['github','repo','repository','source code'], a:"All his code is on GitHub (@JaySharma424) — highlights are the Job Dekho job board (ai-job-board), the Tata Group legal-AI platform (Tata-Group-AI-Legal-Document-Intelligence-System), and a DSA practice repo (Dsa_with_python)."},
+  {k:['github','repo','repository','source code'], a:"All his code is on GitHub (@JaySharma424) — highlights are the Job Dekho job board (ai-job-board), the Tata Group legal-AI platform (Tata-Group-AI-Legal-Document-Intelligence-System), the n8n BRD generator (n8n-brd-generator), and a DSA practice repo (Dsa_with_python)."},
   {k:['education','degree','study','university','college','cgpa'], a:"He's currently doing an M.Sc in Computer Science (AI & ML) at AlmaBetter Innovarsity, after an MCA from Patna University (CGPA 8.83) and a BCA from Aryabhatta Knowledge University."},
   {k:['experience','intern','nit patna','research'], a:"He was a Research Intern at NIT Patna (Apr–Jun 2026), building a hybrid EfficientNetB0 + SVM pipeline for diabetic retinopathy severity grading — 84% F1-score on the APTOS 2019 dataset."},
   {k:['job dekho'], a:"Job Dekho is an AI-powered job board: a cron-driven ETL pipeline that uses Gemini to extract structured data from postings (88.6% accuracy), graded by an independent LLM-as-a-Judge, plus a resume-aware AI Career Coach. Repo: github.com/JaySharma424/ai-job-board"},
+  {k:['n8n','brd','automation','user stories','jira','transcript','workflow'], a:"His n8n project turns a meeting transcript (text, PDF or audio) into a BRD and Jira user stories: Gemini extracts requirements and risks into a JSON schema, the output is validated, then a Jira Epic with child issues is created, the BA gets an email summary and every run is logged to Google Sheets. Repo: github.com/JaySharma424/n8n-brd-generator"},
   {k:['tata'], a:"For Tata Group he built a full-stack RAG platform for legal document review — a 10-stage pipeline from OCR through risk flagging, evaluated with RAGAS and backed by a human-in-the-loop review workflow."},
   {k:['retinopathy','medical','healthcare','diabetic'], a:"His NIT Patna research project used a hybrid EfficientNetB0 + SVM pipeline to grade diabetic retinopathy severity from retinal images, reaching an 84% weighted F1-score on the APTOS 2019 dataset."},
   {k:['certification','certificate','fellowship'], a:"He holds a Fellowship in Data Science and Agentic AI from IIT Patna, plus two Applied Professional Certifications from AlmaBetter in Data Science and in Data Analytics & Business Intelligence."},
