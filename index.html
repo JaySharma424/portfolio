@@ -146,6 +146,14 @@
   .flow .step{font-family:var(--mono); font-size:11.5px; color:var(--text); background:var(--panel); border:1px solid var(--border); padding:7px 12px; border-radius:7px;}
   .flow .step.hot{border-color:rgba(255,77,94,0.45); color:var(--red-light);}
   .flow .arr{color:var(--red); font-family:var(--mono); font-size:12px;}
+  .wwh{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:22px;}
+  .wwh>div{background:var(--panel); border:1px solid var(--border-soft); border-radius:10px; padding:18px 20px;}
+  .wwh h5{font-family:var(--mono); font-size:11.5px; font-weight:500; color:var(--red); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
+  .wwh p{font-size:13.5px; color:var(--muted);}
+  .wwh ul{list-style:none; padding-left:0;}
+  .wwh li{font-size:13.5px; color:var(--muted); margin-bottom:7px; padding-left:16px; position:relative;}
+  .wwh li:before{content:"\203A"; position:absolute; left:0; color:var(--red);}
+  @media(max-width:700px){.wwh{grid-template-columns:1fr;}}
   .proj-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
   .proj-links a{font-family:var(--mono); font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:6px; transition:.15s;}
   .proj-links a:hover{color:var(--red); border-color:var(--red);}
@@ -535,6 +543,63 @@
         <div class="proj-stack"><span>n8n</span><span>Gemini API</span><span>NVIDIA NIM</span><span>Jira</span><span>Google Sheets</span><span>Gmail</span></div>
         <div class="proj-links"><a href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener">Repo ↗</a></div>
       </div>
+
+      <div class="proj-row">
+        <div class="proj-num">05</div>
+        <div class="proj-eyebrow">Self-hosted automation · job search</div>
+        <div class="proj-topline">
+          <h4>Job application agent (n8n, self-hosted)</h4>
+          <a class="proj-arrow" href="https://github.com/JaySharma424/n8n-job-application-agent" target="_blank" rel="noopener" aria-label="View job application agent on GitHub">&#8599;</a>
+        </div>
+        <p class="proj-desc">A self-hosted n8n agent that finds recruiter hiring posts, drafts a role-specific application email with an LLM, and sends it with the matching resume only after I approve it by email. It then tracks replies and sends follow-ups. It runs on my own Google Cloud VM, and all settings, roles and tracking live in Google Sheets.</p>
+        <div class="flow" aria-label="Workflow stages">
+          <span class="step">Search hiring posts</span><span class="arr">&rarr;</span>
+          <span class="step">Extract &amp; filter</span><span class="arr">&rarr;</span>
+          <span class="step hot">LLM draft</span><span class="arr">&rarr;</span>
+          <span class="step hot">Email approval</span><span class="arr">&rarr;</span>
+          <span class="step">Send + resume</span><span class="arr">&rarr;</span>
+          <span class="step">Sheet log</span><span class="arr">&rarr;</span>
+          <span class="step">Follow-up</span>
+        </div>
+        <div class="wwh">
+          <div>
+            <h5>What</h5>
+            <ul>
+              <li>Searches Google (SerpApi) for recruiter hiring posts that match four target roles.</li>
+              <li>Drafts one short email per post with an NVIDIA-hosted LLM, using my profile and 2 facts per role.</li>
+              <li>Attaches the right resume from Drive, logs every application, and follows up on non-replies.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>How</h5>
+            <ul>
+              <li>38-node workflow with two cron lanes: jobs at 10 AM and 6 PM IST, follow-ups at 11 AM on weekdays.</li>
+              <li>Approval digest is sent with Gmail send-and-wait. No reply within 5 hours means nothing is sent.</li>
+              <li>LLM output is validated, with a template fallback. Max 2 follow-ups, and they stop on a reply or a bounce.</li>
+              <li>Profile and Roles tabs hold all config, so nothing personal is hard-coded in nodes.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Why</h5>
+            <ul>
+              <li>Job outreach is repetitive, but a bad email to a recruiter cannot be undone, so a human approves every send.</li>
+              <li>Config in Sheets means roles, tone and limits change without editing the workflow.</li>
+              <li>The Gmail Sent mailbox is the source of truth, so follow-ups stay correct even for emails I sent by hand.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Self-hosted</h5>
+            <ul>
+              <li>n8n Community Edition in Docker Compose on a Google Cloud Compute Engine VM (Ubuntu).</li>
+              <li>Traefik reverse proxy with Let&#8217;s Encrypt HTTPS on a DuckDNS subdomain.</li>
+              <li>Why: the n8n Cloud trial lasts 14 days, and credentials and mail stay on infrastructure I control.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="proj-metrics"><span>38 nodes</span><span>2 scheduled lanes</span><span>Approval-gated sends</span></div>
+        <div class="proj-stack"><span>n8n</span><span>Docker</span><span>Traefik</span><span>Google Cloud</span><span>Gmail API</span><span>Google Sheets</span><span>SerpApi</span><span>NVIDIA API</span></div>
+        <div class="proj-links"><a href="https://github.com/JaySharma424/n8n-job-application-agent" target="_blank" rel="noopener">Repo &#8599;</a></div>
+      </div>
     </div>
 
     <div class="more-builds">
@@ -725,6 +790,7 @@
           <a href="https://github.com/JaySharma424/ai-job-board" target="_blank" rel="noopener"><span>Job Dekho repo</span><span class="k">ai-job-board</span></a>
           <a href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener"><span>Tata Group repo</span><span class="k">legal-doc-intelligence</span></a>
           <a href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener"><span>n8n BRD generator repo</span><span class="k">n8n-brd-generator</span></a>
+          <a href="https://github.com/JaySharma424/n8n-job-application-agent" target="_blank" rel="noopener"><span>Job application agent repo</span><span class="k">n8n-job-application-agent</span></a>
         </div>
       </div>
       <div class="ai-callout">
@@ -799,6 +865,7 @@ PROFILE:
 - Project: Tata Group - AI Legal Document Intelligence System (Jul-Aug 2026). Repo: github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System. 2-tier full-stack RAG platform (React/TypeScript + FastAPI), LangGraph + LangChain + Qdrant. 10-stage pipeline: upload, OCR, parsing, clause extraction, RAG retrieval, legal reasoning, risk flagging, summarization, human review, audit. PostgreSQL audit logging. RAGAS evaluation (faithfulness, answer relevancy, context precision, context recall), 92%+ response relevancy. Human-in-the-loop governance workflow, 25% less manual validation effort.
 - Project: Diabetic Retinopathy Detection (NIT Patna, Apr-Jun 2026, research internship). EfficientNetB0 + SVM hybrid pipeline, APTOS 2019 dataset (3,000+ images, 5 severity classes), 84% weighted F1-score and 84% accuracy, RBF kernel SVM with stratified cross-validation.
 - Project: Transcript-to-BRD & User Stories Generator (Dec 2026, n8n). Repo: github.com/JaySharma424/n8n-brd-generator. n8n workflow that converts a meeting transcript (pasted text, PDF or audio) into a Business Requirements Document and Jira user stories. Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a JSON schema; output is validated, then a Jira Epic with child issues is created, the BRD is attached as Markdown, the BA is emailed a summary, and each run is logged to Google Sheets. Separate error-alert workflow and a fallback LLM (NVIDIA NIM).
+- Project: Job Application Agent (Dec 2026, n8n, self-hosted). Repo: github.com/JaySharma424/n8n-job-application-agent. WHAT: n8n agent that finds recruiter hiring posts via Google search (SerpApi), drafts role-specific application emails with an NVIDIA-hosted LLM, and sends them with the matching resume only after email approval, then tracks replies and sends follow-ups. HOW: 38-node workflow, two cron lanes (jobs 10 AM and 6 PM IST, follow-ups 11 AM weekdays); approval digest via Gmail send-and-wait with a 5-hour limit, and no reply means nothing is sent; LLM output validated with a template fallback; max 2 follow-ups, stopped by a reply or bounce; Profile and Roles tabs in Google Sheets hold all config and a tracker tab logs every run. WHY: outreach is repetitive but a bad email cannot be undone, so a human approves every send; config lives in Sheets, not in nodes. SELF-HOSTED: n8n Community Edition in Docker Compose on a Google Cloud VM (Ubuntu), Traefik with Let's Encrypt HTTPS on a DuckDNS subdomain, chosen over the 14-day n8n Cloud trial so credentials and mail stay on infrastructure he controls.
 - Other builds (github.com/JaySharma424): Netflix content clustering (NLP, K-Means/DBSCAN/GMM on 7,700+ titles), Mobile app authenticity prediction (Random Forest), Airbnb hotel booking EDA (Tableau), Global Superstore sales analysis (50,000+ records).
 - Certifications: Fellowship in Data Science and Agentic AI - IIT Patna (Jul 2026); Applied Professional Certification in Data Science - AlmaBetter (May 2026); Applied Professional Certification in Data Analytics & Business Intelligence - AlmaBetter (May 2026).
 - Also maintains a Python DSA practice repo covering 10 topics (arrays, sorting, two pointers, sliding window, recursion/backtracking, linked list, stack/queue, hashing, binary search, trees & graphs): github.com/JaySharma424/Dsa_with_python`;
@@ -808,11 +875,12 @@ const FAQ = [
   {k:['tech stack','technologies','stack','tools','languages'], a:"Core stack is Python with LangChain and LangGraph for the AI layer, Qdrant/FAISS/ChromaDB/Pinecone for retrieval, FastAPI for services, and PostgreSQL/MySQL for storage — plus Docker and n8n for deployment and automation."},
   {k:['open to work','hire','available','job','opportunit'], a:"Yes — Dhananjay is open to GenAI / ML Engineer, Data Analyst and Business Analyst roles. The fastest way to reach him is dhananjayraj8210@gmail.com or LinkedIn."},
   {k:['contact','email','phone','reach','linkedin'], a:"Email: dhananjayraj8210@gmail.com · Phone: +91-7366825701 · LinkedIn: linkedin.com/in/dhananjaykrsharma · GitHub: github.com/JaySharma424."},
-  {k:['github','repo','repository','source code'], a:"All his code is on GitHub (@JaySharma424) — highlights are the Job Dekho job board (ai-job-board), the Tata Group legal-AI platform (Tata-Group-AI-Legal-Document-Intelligence-System), the n8n BRD generator (n8n-brd-generator), and a DSA practice repo (Dsa_with_python)."},
+  {k:['github','repo','repository','source code'], a:"All his code is on GitHub (@JaySharma424) — highlights are the self-hosted job application agent (n8n-job-application-agent), the Job Dekho job board (ai-job-board), the Tata Group legal-AI platform (Tata-Group-AI-Legal-Document-Intelligence-System), the n8n BRD generator (n8n-brd-generator), and a DSA practice repo (Dsa_with_python)."},
   {k:['education','degree','study','university','college','cgpa'], a:"He's currently doing an M.Sc in Computer Science (AI & ML) at AlmaBetter Innovarsity, after an MCA from Patna University (CGPA 8.83) and a BCA from Aryabhatta Knowledge University."},
   {k:['experience','intern','nit patna','research'], a:"He was a Research Intern at NIT Patna (Apr–Jun 2026), building a hybrid EfficientNetB0 + SVM pipeline for diabetic retinopathy severity grading — 84% F1-score on the APTOS 2019 dataset."},
   {k:['job dekho'], a:"Job Dekho is an AI-powered job board: a cron-driven ETL pipeline that uses Gemini to extract structured data from postings (88.6% accuracy), graded by an independent LLM-as-a-Judge, plus a resume-aware AI Career Coach. Repo: github.com/JaySharma424/ai-job-board"},
   {k:['n8n','brd','automation','user stories','jira','transcript','workflow'], a:"His n8n project turns a meeting transcript (text, PDF or audio) into a BRD and Jira user stories: Gemini extracts requirements and risks into a JSON schema, the output is validated, then a Jira Epic with child issues is created, the BA gets an email summary and every run is logged to Google Sheets. Repo: github.com/JaySharma424/n8n-brd-generator"},
+  {k:['job agent','job application agent','self-hosted','self hosted','selfhosted','gcp','google cloud','docker'], a:"His job application agent is a self-hosted n8n workflow on a Google Cloud VM (Docker Compose, Traefik, HTTPS). What: it finds recruiter hiring posts, drafts role-specific emails with an LLM and sends them with the right resume. How: two cron lanes, a 5-hour email approval gate, validated LLM output and Sheets-based config and tracking. Why: outreach is repetitive but every send needs a human decision. Repo: github.com/JaySharma424/n8n-job-application-agent"},
   {k:['tata'], a:"For Tata Group he built a full-stack RAG platform for legal document review — a 10-stage pipeline from OCR through risk flagging, evaluated with RAGAS and backed by a human-in-the-loop review workflow."},
   {k:['retinopathy','medical','healthcare','diabetic'], a:"His NIT Patna research project used a hybrid EfficientNetB0 + SVM pipeline to grade diabetic retinopathy severity from retinal images, reaching an 84% weighted F1-score on the APTOS 2019 dataset."},
   {k:['certification','certificate','fellowship'], a:"He holds a Fellowship in Data Science and Agentic AI from IIT Patna, plus two Applied Professional Certifications from AlmaBetter in Data Science and in Data Analytics & Business Intelligence."},
