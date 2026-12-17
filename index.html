@@ -153,6 +153,8 @@
   .wwh ul{list-style:none; padding-left:0;}
   .wwh li{font-size:13.5px; color:var(--muted); margin-bottom:7px; padding-left:16px; position:relative;}
   .wwh li:before{content:"\203A"; position:absolute; left:0; color:var(--red);}
+  .wwh.three{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:900px){.wwh.three{grid-template-columns:1fr;}}
   @media(max-width:700px){.wwh{grid-template-columns:1fr;}}
   .proj-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
   .proj-links a{font-family:var(--mono); font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:6px; transition:.15s;}
@@ -493,7 +495,34 @@
           <h4>Job Dekho</h4>
           <a class="proj-arrow" href="https://github.com/JaySharma424/ai-job-board" target="_blank" rel="noopener" aria-label="View Job Dekho on GitHub">↗</a>
         </div>
-        <p class="proj-desc">A cron-driven asynchronous ETL pipeline that decouples job publishing from LLM enrichment, using Gemini to extract structured skills, categories and experience levels from raw postings — plus an independent LLM-as-a-Judge layer (NVIDIA Nemotron / Llama 3.1 70B) that grades the pipeline against a hand-curated adversarial dataset. Listings from five sources are indexed with deterministic UUID-based vector upserts for idempotent semantic search, alongside a conversational AI Career Coach that works from session-scoped, user-supplied API keys with zero server-side persistence.</p>
+        <p class="proj-desc">An AI-powered job board with a cron-driven ETL pipeline, an independent LLM judge that grades it, and a conversational career coach.</p>
+        <div class="wwh three">
+          <div>
+            <h5>What</h5>
+            <ul>
+              <li>Job board that enriches raw postings from 5 sources into structured skills, categories and experience levels.</li>
+              <li>Semantic search over the listings, plus an AI Career Coach for candidates.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>How</h5>
+            <ul>
+              <li>Cron-driven async ETL decouples job publishing from LLM enrichment (Gemini).</li>
+              <li>Deterministic UUID-based vector upserts make indexing idempotent.</li>
+              <li>LLM-as-a-Judge (NVIDIA Nemotron / Llama 3.1 70B) grades the pipeline on a hand-curated adversarial dataset.</li>
+              <li>Career Coach uses session-scoped, user-supplied API keys with zero server-side persistence.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Why</h5>
+            <ul>
+              <li>Publishing should not wait on slow LLM calls, so enrichment runs separately.</li>
+              <li>Accuracy is measured by an independent judge, not assumed: 88.6% ETL accuracy and 83.7% resume-to-job match.</li>
+              <li>Re-runs must not create duplicate vectors.</li>
+              <li>User API keys are never stored on the server.</li>
+            </ul>
+          </div>
+        </div>
         <div class="proj-metrics"><span>88.6% ETL accuracy</span><span>83.7% resume-to-job match</span><span>5 sources indexed</span></div>
         <div class="proj-stack"><span>Python</span><span>Gemini API</span><span>Vector DB</span><span>FastAPI</span><span>LLM-as-a-Judge</span></div>
       </div>
@@ -505,7 +534,32 @@
           <h4>Tata Group — AI Legal Document Intelligence</h4>
           <a class="proj-arrow" href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener" aria-label="View Tata Group project on GitHub">↗</a>
         </div>
-        <p class="proj-desc">A 2-tier full-stack RAG platform for enterprise legal document review, with an end-to-end 10-stage pipeline covering OCR, clause extraction, RAG retrieval, legal reasoning, risk flagging and summarization. A human-in-the-loop governance workflow (accept / reject / escalate / comment) keeps a reviewer accountable at every step, backed by full PostgreSQL audit logging.</p>
+        <p class="proj-desc">An enterprise legal document review platform: a 2-tier full-stack RAG system with a human-in-the-loop review workflow.</p>
+        <div class="wwh three">
+          <div>
+            <h5>What</h5>
+            <ul>
+              <li>Platform that takes legal documents through review: extraction, reasoning, risk flags and summaries.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>How</h5>
+            <ul>
+              <li>10-stage pipeline: OCR, clause extraction, RAG retrieval, legal reasoning, risk flagging and summarization.</li>
+              <li>React + TypeScript front end, FastAPI back end, LangGraph and Qdrant for orchestration and retrieval.</li>
+              <li>Reviewer actions (accept / reject / escalate / comment) are logged to PostgreSQL.</li>
+              <li>RAGAS evaluation across four quality metrics.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Why</h5>
+            <ul>
+              <li>Legal review is high-stakes, so a human stays accountable at every step and every action is auditable.</li>
+              <li>Cut manual review effort by 25%.</li>
+              <li>Quality is measured, not assumed: 92%+ response relevancy on AI-generated legal summaries.</li>
+            </ul>
+          </div>
+        </div>
         <div class="proj-metrics"><span>92%+ response relevancy</span><span>−25% review effort</span><span>10-stage pipeline</span></div>
         <div class="proj-stack"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>LangGraph</span><span>Qdrant</span><span>RAGAS</span></div>
       </div>
@@ -517,7 +571,31 @@
           <h4>Diabetic retinopathy detection &amp; classification</h4>
           <a class="proj-arrow" href="https://drive.google.com/file/d/1H_JJvwOGIKj2q8AVbbVg3edGuEKiGJUK/view?usp=sharing" target="_blank" rel="noopener" aria-label="View certificate">↗</a>
         </div>
-        <p class="proj-desc">A hybrid deep-learning pipeline for automated retinal image diagnosis — EfficientNetB0 for feature extraction, feeding an SVM classifier for 5-class severity grading on the APTOS 2019 dataset, with custom augmentation to handle class imbalance.</p>
+        <p class="proj-desc">A research-internship project at NIT Patna: a hybrid deep-learning pipeline for 5-class diabetic retinopathy severity grading.</p>
+        <div class="wwh three">
+          <div>
+            <h5>What</h5>
+            <ul>
+              <li>Automated severity grading of retinal images into 5 classes on the APTOS 2019 dataset (3,000+ images).</li>
+            </ul>
+          </div>
+          <div>
+            <h5>How</h5>
+            <ul>
+              <li>EfficientNetB0 extracts features, and an SVM classifier (RBF kernel) grades severity.</li>
+              <li>Custom augmentation handles class imbalance.</li>
+              <li>Stratified cross-validation for evaluation.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Why</h5>
+            <ul>
+              <li>Automate retinal image diagnosis from images alone.</li>
+              <li>Imbalanced classes would skew grading toward the common ones, so augmentation was added.</li>
+              <li>Result: 84% weighted F1-score and 84% accuracy.</li>
+            </ul>
+          </div>
+        </div>
         <div class="proj-metrics"><span>84% F1-score</span><span>3,000+ images</span><span>5 severity classes</span></div>
         <div class="proj-stack"><span>TensorFlow / Keras</span><span>EfficientNetB0</span><span>SVM</span><span>Scikit-learn</span></div>
       </div>
@@ -529,7 +607,7 @@
           <h4>Transcript → BRD &amp; user stories generator</h4>
           <a class="proj-arrow" href="https://github.com/JaySharma424/n8n-brd-generator" target="_blank" rel="noopener" aria-label="View n8n BRD generator on GitHub">↗</a>
         </div>
-        <p class="proj-desc">An n8n workflow that turns a raw meeting transcript — pasted text, PDF or audio — into a structured Business Requirements Document and Jira-ready user stories. Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a fixed JSON schema, and a validation step (including supporting-quote checks) runs before anything is created. Each successful run opens a Jira Epic with linked child issues, attaches the BRD as a Markdown file, emails the BA a summary of tickets and flagged risks, and logs the run to a Google Sheet. A separate error-alert workflow reports failures, and a fallback LLM takes over when the primary model is unavailable.</p>
+        <p class="proj-desc">An n8n workflow that turns a raw meeting transcript into a Business Requirements Document and Jira-ready user stories.</p>
         <div class="flow" aria-label="Workflow stages">
           <span class="step">Text / PDF / audio</span><span class="arr">→</span>
           <span class="step">Validate &amp; merge</span><span class="arr">→</span>
@@ -538,6 +616,31 @@
           <span class="step">Build BRD</span><span class="arr">→</span>
           <span class="step hot">Jira Epic + issues</span><span class="arr">→</span>
           <span class="step">Sheet log · email</span>
+        </div>
+        <div class="wwh three">
+          <div>
+            <h5>What</h5>
+            <ul>
+              <li>Takes a meeting transcript (pasted text, PDF or audio) and produces a BRD plus Jira user stories.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>How</h5>
+            <ul>
+              <li>Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a fixed JSON schema.</li>
+              <li>A validation step, including supporting-quote checks, runs before anything is created.</li>
+              <li>Opens a Jira Epic with linked child issues, attaches the BRD as Markdown, emails the BA a summary and logs the run to Google Sheets.</li>
+              <li>A fallback LLM takes over if the primary model is unavailable, and a separate error-alert workflow reports failures.</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Why</h5>
+            <ul>
+              <li>Turning meeting notes into requirements is manual BA work.</li>
+              <li>Validation before creation keeps unsupported claims out of Jira.</li>
+              <li>Fallback and alerting mean failures are never silent.</li>
+            </ul>
+          </div>
         </div>
         <div class="proj-metrics"><span>3 input types</span><span>Primary + fallback LLM</span><span>Every run logged</span></div>
         <div class="proj-stack"><span>n8n</span><span>Gemini API</span><span>NVIDIA NIM</span><span>Jira</span><span>Google Sheets</span><span>Gmail</span></div>
