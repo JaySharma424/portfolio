@@ -471,9 +471,11 @@
           </div>
           <div class="exp-org">Tata Group · Applied Project</div>
           <ul>
-            <li>Designed and deployed a 2-tier full-stack RAG platform (React/TypeScript frontend, FastAPI backend) for enterprise legal document review, using LangGraph, LangChain and Qdrant for context-aware clause retrieval.</li>
-            <li>Built a 10-stage processing pipeline — upload, OCR, parsing, clause extraction, RAG retrieval, legal reasoning, risk flagging, summarization, human review, audit — with PostgreSQL-backed audit logging.</li>
-            <li>Wired in a RAGAS-based evaluation framework across four quality metrics, reaching 92%+ response relevancy on AI-generated legal summaries.</li>
+            <li>Built a full-stack legal-document intelligence platform with a React/TypeScript interface and FastAPI backend, orchestrating document analysis through LangGraph and LangChain.</li>
+            <li>Implemented page-aware extraction for digital and scanned PDFs, DOCX, TXT, CSV and image uploads; then segmented and normalized clauses while retaining page references.</li>
+            <li>Engineered hybrid policy retrieval using local all-MiniLM-L6-v2 embeddings (384 dimensions) in Qdrant alongside BM25 lexical search, with policy references and explicit missing-policy handling.</li>
+            <li>Integrated configurable NVIDIA NIM, Gemini, OpenAI and Anthropic provider options for structured clause reasoning, risk classification, rationale and remediation suggestions.</li>
+            <li>Implemented human-in-the-loop review, role and business-unit access controls, admin governance, PostgreSQL audit trails, PDF/DOCX reporting and CSV document-register exports; added RAGAS evaluation across four quality dimensions.</li>
           </ul>
         </div>
       </div>
@@ -529,39 +531,44 @@
 
       <div class="proj-row">
         <div class="proj-num">02</div>
-        <div class="proj-eyebrow">Enterprise legal document review platform</div>
+        <div class="proj-eyebrow">Enterprise legal document intelligence · human-in-the-loop RAG</div>
         <div class="proj-topline">
           <h4>Tata Group — AI Legal Document Intelligence</h4>
-          <a class="proj-arrow" href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener" aria-label="View Tata Group project on GitHub">↗</a>
+          <a class="proj-arrow" href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener" aria-label="View Tata Group AI Legal Document Intelligence on GitHub">↗</a>
         </div>
-        <p class="proj-desc">An enterprise legal document review platform: a 2-tier full-stack RAG system with a human-in-the-loop review workflow.</p>
+        <p class="proj-desc">A full-stack legal review platform that converts contracts and business documents into traceable clause-level analysis, policy-grounded risk signals and reviewer-controlled decisions. AI assists the workflow; authorised people remain responsible for final legal outcomes.</p>
         <div class="wwh three">
           <div>
             <h5>What</h5>
             <ul>
-              <li>Platform that takes legal documents through review: extraction, reasoning, risk flags and summaries.</li>
+              <li>Ingests digital/scanned PDFs, DOCX, TXT, CSV and images; extracts page-aware text and identifies contract clauses.</li>
+              <li>Returns clause-level risk classifications, reasoning, matched policy references, missing-policy signals and suggested remediation.</li>
+              <li>Provides an operations dashboard, document workspace, review history, Aadhya legal assistant and administrator governance console.</li>
             </ul>
           </div>
           <div>
             <h5>How</h5>
             <ul>
-              <li>10-stage pipeline: OCR, clause extraction, RAG retrieval, legal reasoning, risk flagging and summarization.</li>
-              <li>React + TypeScript front end, FastAPI back end, LangGraph and Qdrant for orchestration and retrieval.</li>
-              <li>Reviewer actions (accept / reject / escalate / comment) are logged to PostgreSQL.</li>
-              <li>RAGAS evaluation across four quality metrics.</li>
+              <li>React + TypeScript frontend, FastAPI APIs and a LangGraph-orchestrated document-processing workflow.</li>
+              <li>Page-aware extraction and OCR, clause segmentation and normalization, followed by structured LLM reasoning.</li>
+              <li>Hybrid RAG combines local Sentence Transformers all-MiniLM-L6-v2 embeddings (384-D) in Qdrant with BM25 keyword retrieval and relevance ranking.</li>
+              <li>Configurable NVIDIA NIM, Gemini, OpenAI and Anthropic providers; PostgreSQL stores users, documents, clauses, provider configuration, pipeline events and audit records.</li>
+              <li>Admin controls cover provider settings, account and document lifecycle, CSV exports and activity history; reports can be generated as PDF/DOCX.</li>
             </ul>
           </div>
           <div>
             <h5>Why</h5>
             <ul>
-              <li>Legal review is high-stakes, so a human stays accountable at every step and every action is auditable.</li>
-              <li>Cut manual review effort by 25%.</li>
-              <li>Quality is measured, not assumed: 92%+ response relevancy on AI-generated legal summaries.</li>
+              <li>Legal review needs evidence: reviewers can inspect source clauses, page references, retrieved policy context and model rationale.</li>
+              <li>Semantic retrieval finds paraphrases while BM25 helps retain exact legal terms, identifiers and obligations.</li>
+              <li>Human review and role-based governance keep accept/reject decisions accountable and auditable.</li>
+              <li>RAGAS tracks faithfulness, answer relevancy, context precision and context recall; evaluation scores are reported only when an actual evaluation has been run.</li>
             </ul>
           </div>
         </div>
-        <div class="proj-metrics"><span>92%+ response relevancy</span><span>−25% review effort</span><span>10-stage pipeline</span></div>
-        <div class="proj-stack"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>LangGraph</span><span>Qdrant</span><span>RAGAS</span></div>
+        <div class="proj-metrics"><span>384-D local embeddings</span><span>Hybrid Qdrant + BM25 retrieval</span><span>4 RAGAS dimensions</span></div>
+        <div class="proj-stack"><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Qdrant</span><span>PostgreSQL</span><span>BM25</span><span>RAGAS</span><span>NVIDIA NIM</span><span>PyMuPDF</span><span>Tesseract</span></div>
+        <div class="proj-links"><a href="https://github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System" target="_blank" rel="noopener">Repository ↗</a></div>
       </div>
 
       <div class="proj-row">
@@ -965,7 +972,7 @@ PROFILE:
 - Contact: dhananjayraj8210@gmail.com, +91-7366825701, linkedin.com/in/dhananjaykrsharma, github.com/JaySharma424. Open to GenAI/ML Engineer, Data Analyst and Business Analyst roles.
 - Skills: Python, LangChain, LangGraph, RAG, Agentic AI, Prompt Engineering, LLM Evaluation, RAGAS, LLM-as-a-Judge, Qdrant, FAISS, ChromaDB, Pinecone, Machine Learning, Deep Learning, Transfer Learning, SVM, Computer Vision, NLP, Pandas, NumPy, SQL, Power BI, Tableau, PostgreSQL, MySQL, FastAPI, Docker, n8n, Git/GitHub, Streamlit.
 - Project: Job Dekho (Aug 2026) - AI-powered job board. Repo: github.com/JaySharma424/ai-job-board. Cron-driven async ETL pipeline using Gemini to extract structured data from job postings, 88.6% extraction accuracy over 67 adversarial tests. LLM-as-a-Judge framework (NVIDIA Nemotron/Llama 3.1 70B) scoring 88.6% ETL accuracy and 83.7% resume-to-job matching accuracy. Indexes 5 job sources with deterministic UUID vector upserts. Conversational AI Career Coach with session-scoped API keys.
-- Project: Tata Group - AI Legal Document Intelligence System (Jul-Aug 2026). Repo: github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System. 2-tier full-stack RAG platform (React/TypeScript + FastAPI), LangGraph + LangChain + Qdrant. 10-stage pipeline: upload, OCR, parsing, clause extraction, RAG retrieval, legal reasoning, risk flagging, summarization, human review, audit. PostgreSQL audit logging. RAGAS evaluation (faithfulness, answer relevancy, context precision, context recall), 92%+ response relevancy. Human-in-the-loop governance workflow, 25% less manual validation effort.
+- Project: Tata Group - AI Legal Document Intelligence System (Jul-Aug 2026). Repo: github.com/JaySharma424/Tata-Group-AI-Legal-Document-Intelligence-System. Full-stack legal document intelligence platform with React/TypeScript frontend, FastAPI backend and LangGraph/LangChain orchestration. Accepts digital/scanned PDFs, DOCX, TXT, CSV and images; performs page-aware extraction/OCR, clause segmentation and normalization, hybrid policy retrieval, structured clause reasoning, risk analysis and human review. Retrieval uses local all-MiniLM-L6-v2 384-dimensional embeddings in Qdrant plus BM25 lexical search, with policy references and missing-policy handling. Supports configurable NVIDIA NIM, Gemini, OpenAI and Anthropic providers. PostgreSQL persists users, documents, clauses, pipeline events, provider configuration and review audit records. Product includes document workspace, overview telemetry, review history, Aadhya document-aware legal assistant, administrator controls, CSV register exports and PDF/DOCX reporting. Governance includes role/business-unit access and administrator-controlled final decision changes. RAGAS evaluation covers faithfulness, answer relevancy, context precision and context recall; do not state a numeric score unless a measured evaluation result is available.
 - Project: Diabetic Retinopathy Detection (NIT Patna, Apr-Jun 2026, research internship). EfficientNetB0 + SVM hybrid pipeline, APTOS 2019 dataset (3,000+ images, 5 severity classes), 84% weighted F1-score and 84% accuracy, RBF kernel SVM with stratified cross-validation.
 - Project: Transcript-to-BRD & User Stories Generator (Dec 2026, n8n). Repo: github.com/JaySharma424/n8n-brd-generator. n8n workflow that converts a meeting transcript (pasted text, PDF or audio) into a Business Requirements Document and Jira user stories. Gemini extracts requirements, stakeholders, assumptions, risks and open questions into a JSON schema; output is validated, then a Jira Epic with child issues is created, the BRD is attached as Markdown, the BA is emailed a summary, and each run is logged to Google Sheets. Separate error-alert workflow and a fallback LLM (NVIDIA NIM).
 - Project: Job Application Agent (Dec 2026, n8n, self-hosted). Repo: github.com/JaySharma424/n8n-job-application-agent. WHAT: n8n agent that finds recruiter hiring posts via Google search (SerpApi), drafts role-specific application emails with an NVIDIA-hosted LLM, and sends them with the matching resume only after email approval, then tracks replies and sends follow-ups. HOW: 38-node workflow, two cron lanes (jobs 10 AM and 6 PM IST, follow-ups 11 AM weekdays); approval digest via Gmail send-and-wait with a 5-hour limit, and no reply means nothing is sent; LLM output validated with a template fallback; max 2 follow-ups, stopped by a reply or bounce; Profile and Roles tabs in Google Sheets hold all config and a tracker tab logs every run. WHY: outreach is repetitive but a bad email cannot be undone, so a human approves every send; config lives in Sheets, not in nodes. SELF-HOSTED: n8n Community Edition in Docker Compose on a Google Cloud VM (Ubuntu), Traefik with Let's Encrypt HTTPS on a DuckDNS subdomain, chosen over the 14-day n8n Cloud trial so credentials and mail stay on infrastructure he controls.
